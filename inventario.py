@@ -74,6 +74,8 @@ def revisar_antivirus():
 def revisar_bitlocker():
     control = "Cifrado de disco (BitLocker)"
     salida = ejecutar_powershell("(Get-BitLockerVolume -MountPoint 'C:').ProtectionStatus")
+    if salida is None:
+        return resultado(control, "No verificado", "Requiere ejecutar como administrador o no está disponible")
     if salida.lower() in ("on", "1"):
         return resultado(control, "Cumple", "BitLocker activo en C:")
     return resultado(control, "No cumple", "BitLocker no está activo en C:")
